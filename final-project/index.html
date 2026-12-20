@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Victorinox | Made to Perform. Build to Last.</title>
+  <meta name="description" content="Swiss Army Knives made to perform and built to last. Swiss made since 1884.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Announcement bar -->
+  <div class="topbar">Swiss Made since 1884 &nbsp;|&nbsp; Discover the original Swiss Army Knife</div>
+
+  <!-- Header: logo, brand name, navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <a href="#home" class="brand" aria-label="Victorinox home">
+        <img src="assets/website-assets/victorinox-logo.jpeg" alt="Victorinox logo" class="brand-logo"
+             onerror="this.style.display='none'">
+        <span class="brand-name">VICTORINOX</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="knives.html">Knives</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="home">
+
+    <!-- Adobe Animate banner -->
+    <section class="banner-section" id="knives" aria-label="Victorinox animated banner">
+      <div class="container">
+        <div class="banner-frame">
+
+          <iframe
+            id="bannerFrame"
+            width="800"
+            height="300"
+            src="animation/Victorinox_banner.html"
+            title="Victorinox animated banner: Made to Perform, Build to Last"
+            loading="lazy"
+            scrolling="no"
+            frameborder="0">
+          </iframe>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero: main heading, promo message, short description -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Swiss Made since 1884</p>
+
+        <h1 class="hero-title">
+          <span class="line"><span class="outline">Made to</span> <span class="solid red">Perform.</span></span>
+          <span class="line"><span class="outline">Build to</span> <span class="solid">Last.</span></span>
+        </h1>
+
+        <p class="promo">The original Swiss Army Knife. One pocket, endless possibilities.</p>
+
+        <p class="description">
+          Every Victorinox Swiss Army Knife is crafted in Switzerland from premium
+          stainless steel, with precision tools that fold neatly into a compact,
+          unmistakable red handle. From everyday carry to the toughest adventures,
+          it is the companion you can count on, year after year.
+        </p>
+
+        <div class="cta-row">
+          <a href="knives.html" class="btn btn-primary">Shop Swiss Army Knives</a>
+          <a href="https://www.victorinox.com/en/All-about-Victorinox/History/cms/history/" target="_blank" class="btn btn-ghost">Our Story</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+
+      <div class="footer-col footer-brand">
+        <span class="brand-name light">VICTORINOX</span>
+        <p>Swiss made quality, precision and reliability since 1884.</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2026 Victorinox concept page. Made for educational purposes and not affiliated with Victorinox AG.</p>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+
+    const BANNER_W = 800;
+    const BANNER_H = 300;
+    const bannerBox = document.querySelector('.banner-frame');
+    const bannerFrame = document.getElementById('bannerFrame');
+    function fitBanner() {
+      const scale = bannerBox.clientWidth / BANNER_W;
+  
+      bannerFrame.style.position = 'absolute';
+      bannerFrame.style.top = '0';
+      bannerFrame.style.left = '0';
+      bannerFrame.style.width = BANNER_W + 'px';
+      bannerFrame.style.height = BANNER_H + 'px';
+      bannerFrame.style.inset = 'auto';
+      bannerFrame.style.transformOrigin = 'top left';
+      bannerFrame.style.transform = 'scale(' + scale + ')';
+    }
+    fitBanner();
+    window.addEventListener('resize', fitBanner);
+    window.addEventListener('load', fitBanner);
+
+
+    const toggle = document.getElementById('navToggle');
+    const nav = document.getElementById('mainNav');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+
+</body>
+</html>
